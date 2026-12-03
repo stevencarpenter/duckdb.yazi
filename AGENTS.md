@@ -6,13 +6,17 @@ duckdb.yazi is a Yazi previewer and preloader plugin. It shows CSV, TSV, JSON, P
 
 ## Commands
 
-    ./scripts/smoke-test.sh          # DuckDB version, preview hardening, lambda syntax, agent mode; installs httpfs and azure
-    lua tests/peek_test.lua          # runs peek, preload, and entry from main.lua against the DuckDB CLI with Yazi stand-ins
+    HOME="$(mktemp -d)" ./scripts/smoke-test.sh  # about 5 s; DuckDB version, preview hardening, lambda syntax, agent mode
+    lua tests/peek_test.lua          # about 5 s; runs peek, preload, and entry from main.lua against the DuckDB CLI with Yazi stand-ins
     luacheck --no-color -q main.lua  # lint, as in the CI lint job; config in .luacheckrc
     ./scripts/check-cve.sh           # list DuckDB advisories from OSV; needs network
     ./scripts/record-demo.sh         # record docs/demo.gif; needs vhs, yazi, the DuckDB CLI with the avro extension, and the DejaVuSansM Nerd Font Mono font
 
-The smoke test and the peek test need `duckdb` 1.5.0 or later on `PATH`. CI runs both on DuckDB 1.5.0, 1.5.6, and 2.0.0. There is no build step and no formatter. Match the 4-space indentation in `main.lua`.
+The smoke test, the peek test, and luacheck are the checks for a typical change. The smoke test and the peek test need `duckdb` 1.5.0 or later on `PATH`. CI runs both on DuckDB 1.5.0, 1.5.6, and 2.0.0. There is no build step and no formatter. Match the 4-space indentation in `main.lua`.
+
+The smoke test installs the httpfs and azure extensions into `$HOME/.duckdb`, so it needs network on its first run in a new `HOME`. Run it with a scratch `HOME`, as shown, so that it does not change the real DuckDB install. `scripts/record-demo.sh` links `$HOME/.duckdb` into its demo home. Do not run it unless the user asks for a new demo GIF.
+
+PRs merge by squash only. No commit or PR title format is enforced.
 
 ## Layout
 
@@ -27,7 +31,7 @@ The smoke test and the peek test need `duckdb` 1.5.0 or later on `PATH`. CI runs
 - Start every preview and preload DuckDB process through `run_query`. It adds `-init /dev/null` (`-init NUL` on Windows), the hardening queries from `add_duckdb_security_queries`, and `DUCKDB_AGENT_MODE=0`. DuckDB 2.0 agent mode writes to stderr, and the plugin treats stderr as a failed preview.
 - `scripts/smoke-test.sh` reads the `SET disabled_filesystems` statement from `main.lua` with `sed`. Keep the statement on one line as a double-quoted string followed by a comma.
 - DuckDB accepts an unknown file system name in `disabled_filesystems` without an error. When you add a name, add a URL for its scheme to the smoke test loop that checks the scheme is refused.
-- Bump `cache_version` in `get_cache_path` when a change alters the cached Parquet content, so that old caches are rebuilt.
+- Bump `cache_version` in `get_cache_path` when a change alters the cached Parquet content, so that old caches are rebuilt. The cache key includes `cache_version`, so also update `SUMMARIZED_CACHE` in `tests/peek_test.lua`.
 - The minimum DuckDB version appears in the `main.lua` header, `README.md`, `SECURITY.md`, `scripts/check-cve.sh`, `MIN_DUCKDB_VERSION` in `scripts/smoke-test.sh`, and the CI matrix. The minimum Yazi version appears in the `main.lua` header, `README.md`, `SECURITY.md`, and `scripts/check-cve.sh`. Change all of them together.
 - `CHANGELOG.md` uses semantic versioning, and a higher minimum DuckDB or Yazi version is a breaking change. Add an entry for each change that a user can see.
 - A release is a `CHANGELOG.md` section with its link at the end of the file, then a pushed `vX.Y.Z` tag. Push a tag only when the user asks, because the tag publishes the release.
