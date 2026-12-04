@@ -12,7 +12,7 @@ duckdb.yazi is a Yazi previewer and preloader plugin. It shows CSV, TSV, JSON, P
     ./scripts/check-cve.sh           # list DuckDB advisories from OSV; needs network
     ./scripts/record-demo.sh         # record docs/demo.gif; needs vhs, yazi, the DuckDB CLI with the avro extension, and the DejaVuSansM Nerd Font Mono font
 
-The smoke test, the peek test, and luacheck are the checks for a typical change. The smoke test and the peek test need `duckdb` 1.5.0 or later on `PATH`. CI runs both on DuckDB 1.5.0, 1.5.6, and 2.0.0. There is no build step and no formatter. Match the 4-space indentation in `main.lua`.
+The smoke test, the peek test, and luacheck are the checks for a typical change. The smoke test and the peek test need `duckdb` 1.5.0 or later on `PATH`. CI runs both on DuckDB 1.5.0, 1.5.6, 2.0.0, and 2.0.1. There is no build step and no formatter. Match the 4-space indentation in `main.lua`.
 
 The smoke test installs the httpfs and azure extensions into `$HOME/.duckdb`, so it needs network on its first run in a new `HOME`. Run it with a scratch `HOME`, as shown, so that it does not change the real DuckDB install. `scripts/record-demo.sh` links `$HOME/.duckdb` into its demo home. Do not run it unless the user asks for a new demo GIF.
 

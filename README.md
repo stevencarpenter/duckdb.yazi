@@ -38,7 +38,7 @@ The plugin detects the file type from the extension only. A file with an unknown
 | Component | Minimum | Recommended |
 |-----------|---------|-------------|
 | [Yazi](https://yazi-rs.github.io/docs/installation) | 25.12.29 | Latest release |
-| [DuckDB CLI](https://duckdb.org/docs/installation/) | 1.5.0 | Latest 1.5.x or 2.x. CI tests 1.5.0, 1.5.6 and 2.0.0 |
+| [DuckDB CLI](https://duckdb.org/docs/installation/) | 1.5.0 | Latest 1.5.x or 2.x. CI tests 1.5.0, 1.5.6, 2.0.0 and 2.0.1 |
 
 DuckDB 1.5.0 includes the fix for [CVE-2025-64429](https://github.com/duckdb/duckdb/security/advisories/GHSA-vmp8-hg63-v2hp) and the `lambda` syntax the plugin uses.
 
@@ -254,4 +254,4 @@ lua tests/peek_test.lua   # run the plugin against DuckDB with Yazi stand-ins
 ./scripts/record-demo.sh  # record docs/demo.gif with vhs from docs/demo/
 ```
 
-CI runs the smoke test and `tests/peek_test.lua` on DuckDB 1.5.0, 1.5.6 and 2.0.0.
+CI runs the smoke test and `tests/peek_test.lua` on DuckDB 1.5.0, 1.5.6, 2.0.0 and 2.0.1.

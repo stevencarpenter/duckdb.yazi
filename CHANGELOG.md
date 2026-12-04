@@ -16,6 +16,7 @@ DuckDB or Yazi version is a breaking change.
 - Use `fs.stat()` and `fs.remove_file()` when Yazi has them. Yazi after 26.9.1 deprecates
   `fs.cha()` and `fs.remove()` V1. Older Yazi versions keep using `fs.cha()` and `fs.remove()`.
 - Removed the `ya.hide` fallback. Yazi 25.12.29 and later have `ui.hide`.
+- CI runs the smoke test and the peek test on DuckDB 2.0.1, in addition to 1.5.0, 1.5.6 and 2.0.0.
 
 ## [2.0.1] - 2026-10-25
 
