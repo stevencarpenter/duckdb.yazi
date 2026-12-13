@@ -31,13 +31,19 @@ if len(vulns) > 10:
 
 echo "=== Local versions ==="
 if command -v duckdb >/dev/null 2>&1; then
-    echo "duckdb: $(duckdb --version 2>&1 | head -n1)"
+    # -init /dev/null and DUCKDB_AGENT_MODE=0 keep ~/.duckdbrc output and the agent-mode
+    # notice out of the version line.
+    echo "duckdb: $(DUCKDB_AGENT_MODE=0 duckdb -init /dev/null --version 2>&1 | head -n1)"
 else
     echo "duckdb: not installed"
 fi
 
 if command -v yazi >/dev/null 2>&1; then
-    echo "yazi: $(yazi --version 2>&1 | head -n1)"
+    # Newer Yazi prints "Yazi" and then an indented "Version: X.Y.Z (...)" line; older
+    # Yazi prints "Yazi X.Y.Z (...)" on one line. Print the line that has the version number.
+    yazi_version="$(yazi --version 2>&1 | grep -E '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 \
+        | sed -E 's/^[[:space:]]*(Version:|Yazi)[[:space:]]*//' || true)"
+    echo "yazi: ${yazi_version:-unknown}"
 else
     echo "yazi: not installed"
 fi
@@ -51,4 +57,4 @@ echo "=== Manual checks ==="
 echo "  DuckDB advisories: https://github.com/duckdb/duckdb/security/advisories"
 echo "  Yazi releases:     https://github.com/sxyazi/yazi/releases"
 echo
-echo "Minimum versions for this plugin: DuckDB >= 1.5.0 (1.5.x or 2.x), Yazi >= 25.5.28 (25.5.31+ recommended)"
+echo "Minimum versions for this plugin: DuckDB >= 1.5.0 (1.5.x or 2.x), Yazi >= 25.12.29"

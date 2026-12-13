@@ -43,6 +43,8 @@ jobs:
             asset: duckdb_cli-linux-amd64.zip
           - version: "2.0.0"
             asset: duckdb-cli-linux-amd64.tar.gz
+          - version: "2.0.1"
+            asset: duckdb-cli-linux-amd64.tar.gz
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
